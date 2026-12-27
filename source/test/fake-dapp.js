@@ -1,0 +1,5 @@
+import { AccountId, TransactionId, TransactionResponse } from '@hiero-ledger/sdk';
+const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const mk=a=>({getAccountId:()=>AccountId.fromString(a),populateTransaction:async t=>t.setTransactionId(TransactionId.generate(a)),
+ call:async t=>{if(window.__reject){window.__reject=0;throw {code:5000,message:'USER_REJECT'}}const r=await fetch('/wallet',{method:'POST',body:JSON.stringify({a,tx:b64(t.toBytes())})});const j=await r.json();if(j.error)throw new Error(j.error);return TransactionResponse.fromJSON({nodeId:'0.0.3',transactionHash:'00',transactionId:t.transactionId.toString()})}});
+export class DAppConnector{constructor(){this.signers=[];this.extensions=[{id:'x',name:'HashPack',available:true}]}async init(){const a=sessionStorage.acct;if(a)this.signers=[mk(a)]}async connectExtension(){const a=window.__acct;sessionStorage.acct=a;this.signers=[mk(a)]}async openModal(){return this.connectExtension()}async disconnectAll(){delete sessionStorage.acct;this.signers=[]}}

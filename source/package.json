@@ -1,0 +1,26 @@
+{
+  "name": "cx",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@hashgraph/hedera-wallet-connect": "^2.1.3",
+    "@hiero-ledger/proto": "^2.25.0",
+    "@hiero-ledger/sdk": "^2.79.0",
+    "@reown/appkit": "^1.8.10",
+    "@reown/appkit-controllers": "^1.8.10",
+    "@reown/walletkit": "^1.2.8",
+    "@walletconnect/modal": "^2.7.0",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "ethers": "^6.13.5",
+    "hardhat": "^2.22.17",
+    "solc": "^0.8.28"
+  }
+}
